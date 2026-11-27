@@ -1,0 +1,32 @@
+# CI for the PHP (no Composer) self-heal test repository.
+# Goes in .github/workflows/ci.yml. The workflow name must stay "CI": the
+# Self-heal workflow listens for it. It runs on every push to every branch,
+# so the agent's fix branches are checked the same way.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - name: Lint
+        run: php tools/lint.php
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - name: Run tests
+        run: php tests/run.php
