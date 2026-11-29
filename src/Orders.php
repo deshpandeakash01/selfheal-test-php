@@ -8,7 +8,7 @@ namespace Shop;
 final class Orders
 {
     /** Price times quantity. */
-    public static function lineTotal(int $price, int $quantity): int
+    public static function lineTotal(int $price = 0, int $quantity): int
     {
         return $price * $quantity;
     }
