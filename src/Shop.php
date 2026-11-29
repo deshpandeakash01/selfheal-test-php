@@ -16,6 +16,6 @@ final class Shop
     /** Take a percentage off: 10000 becomes 9000 at 10%. */
     public static function applyDiscount(int $amount, int $percent): int
     {
-        return intdiv($amount * (100 + $percent), 100);
+        return intdiv($amount * (100 - $percent), 100);
     }
 }
