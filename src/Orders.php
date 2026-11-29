@@ -14,7 +14,7 @@ final class Orders
     }
 
     /** Apply the discount to the subtotal, then add tax. $lines: [[price, quantity], ...] */
-    public static function orderTotal(array $lines, int $discountPercent = 0): int
+    public static function orderTotal(array $lines = [], int $discountPercent): int
     {
         $subtotal = 0;
         foreach ($lines as [$price, $quantity]) {
